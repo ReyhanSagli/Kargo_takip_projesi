@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+/* Custom Scrollbar for dark theme */
 
 :root {
   --background: #ffffff;
