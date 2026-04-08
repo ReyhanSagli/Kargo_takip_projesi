@@ -56,8 +56,12 @@ export default function AdminDashboard() {
     if(socket) socket.emit("cargo-updated");
   };
 
-  const handleDelete = async (id: string) => {
-    await fetch(`/api/cargos/${id}`, { method: "DELETE" });
+  const handleCancel = async (id: string) => {
+    await fetch(`/api/cargos/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ status: "iptal edildi" }),
+    });
     await fetchCargos();
     if(socket) socket.emit("cargo-updated");
   };
@@ -124,10 +128,18 @@ export default function AdminDashboard() {
                           <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse block"></span> 
                           Sıra No: {cargo.order}
                         </div>
-                      ) : (
+                      ) : cargo.status === "teslim edildi" ? (
                         <div className="text-slate-500 font-semibold text-[11px] flex items-center gap-1">
                            <span className="w-1 h-1 rounded-full bg-slate-600 block"></span>
                            Teslim Edildi 
+                           <span className="ml-auto text-[9px] bg-slate-800 text-slate-500 px-1.5 py-0.5 rounded-md border border-slate-700/50 font-mono">
+                             🕒 {new Date(cargo.updatedAt).toLocaleTimeString("tr-TR", { hour: '2-digit', minute: '2-digit' })}
+                           </span>
+                        </div>
+                      ) : (
+                        <div className="text-slate-500 font-semibold text-[11px] flex items-center gap-1 italic opacity-60">
+                           <span className="w-1 h-1 rounded-full bg-red-900 block"></span>
+                           İptal Edildi
                            <span className="ml-auto text-[9px] bg-slate-800 text-slate-500 px-1.5 py-0.5 rounded-md border border-slate-700/50 font-mono">
                              🕒 {new Date(cargo.updatedAt).toLocaleTimeString("tr-TR", { hour: '2-digit', minute: '2-digit' })}
                            </span>
@@ -144,8 +156,8 @@ export default function AdminDashboard() {
                            Teslim
                          </button>
                       )}
-                      <button onClick={() => handleDelete(cargo.id)} className="bg-slate-700 hover:bg-red-500 text-white px-2 py-0.5 rounded text-[9px] font-bold shadow transition-colors">
-                        Sil
+                      <button onClick={() => handleCancel(cargo.id)} className="bg-slate-700 hover:bg-slate-600 text-white px-2 py-0.5 rounded text-[9px] font-bold shadow transition-colors">
+                        İptal
                       </button>
                     </div>
                   </div>

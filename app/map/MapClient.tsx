@@ -59,7 +59,11 @@ export default function MapClient() {
                  🎯 Sıradaki Hedef
                </div>
                <div className="text-emerald-400 font-bold text-base truncate mb-3">
-                 {nextStop ? `🚚 Paket #${nextStop.order} (${nextStop.lat.toFixed(4)}, ${nextStop.lng.toFixed(4)})` : "🏁 Merkeze Dönülüyor"}
+                 {nextStop ? (
+                   `🚚 Paket #${nextStop.order} (${nextStop.lat.toFixed(4)}, ${nextStop.lng.toFixed(4)})`
+                 ) : (
+                   <span className="text-blue-400 animate-pulse">🏁 Tüm Paketler Teslim Edildi, Merkeze Dönülüyor...</span>
+                 )}
                </div>
 
                {nextStop && (

@@ -7,10 +7,10 @@ export async function PUT(req: Request, context: { params: Promise<{ id: string 
     const { id } = await context.params;
     const { status } = await req.json();
     
-    // update status, set order to null if delivered to drop it from ranking
+    // update status, set order to null if delivered or cancelled to drop it from ranking
     const cargo = await prisma.cargo.update({
       where: { id },
-      data: { status, order: status === "teslim edildi" ? null : undefined }
+      data: { status, order: (status === "teslim edildi" || status === "iptal edildi") ? null : undefined }
     });
 
     await updateOrders();
