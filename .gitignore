@@ -28,7 +28,7 @@ yarn-error.log*
 .env
 .env*.local
 
-# vercel
+# vercelis he
 .vercel
 
 # typescript

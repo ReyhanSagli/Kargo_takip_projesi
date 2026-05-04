@@ -9,8 +9,7 @@ export async function GET() {
         { status: 'asc' }, 
         { order: 'asc' }
       ]
-    });
-    
+    });    
     const currentLocation = await getCurrentLocation();
 
     return NextResponse.json({ cargos, currentLocation });
